@@ -1,0 +1,23 @@
+{% extends "app/layout.html" %}
+
+{% block title %}Видео о путешествиях{% endblock %}
+
+{% block content %}
+<h2>Видео о путешествиях</h2>
+
+<div class="video-block">
+    <h3>Пляж Бразилии</h3>
+    <video controls poster="{{ MEDIA_URL }}poster1.jpg" width="100%" preload="metadata">
+        <source src="{{ MEDIA_URL }}video1.mp4" type="video/mp4">
+        Ваш браузер не поддерживает видео.
+    </video>
+</div>
+
+<div class="video-block">
+    <h3>Заснеженный городок в Швейцарии</h3>
+    <video controls poster="{{ MEDIA_URL }}poster2.jpg" width="100%" preload="metadata">
+        <source src="{{ MEDIA_URL }}video2.mp4" type="video/mp4">
+        Ваш браузер не поддерживает видео.
+    </video>
+</div>
+{% endblock %}

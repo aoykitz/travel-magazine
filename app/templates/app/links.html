@@ -1,0 +1,22 @@
+{% extends "app/layout.html" %}
+{% load static %}
+
+{% block title %}Полезные ссылки — Журнал о путешествиях{% endblock %}
+
+{% block content %}
+<h2>Полезные ресурсы для путешественников</h2>
+<ul class="links-list">
+    <li>
+        <a href="https://tonkosti.ru/" target="_blank">Тонкости туризма</a>
+        <p>Энциклопедия туриста: описания стран, городов, достопримечательностей.</p>
+    </li>
+    <li>
+        <a href="https://www.tutu.ru/" target="_blank">Туту.ру</a>
+        <p>Сервис для покупки билетов на поезда, самолёты и автобусы.</p>
+    </li>
+    <li>
+        <a href="https://travel.yandex.ru/" target="_blank">Яндекс путешествия</a>
+        <p>Бронирование отелей и апартаментов для комфортного отдыха.</p>
+    </li>
+</ul>
+{% endblock %}

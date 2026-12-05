@@ -1,0 +1,46 @@
+{% extends "app/layout.html" %}
+{% load static %}
+
+{% block title %}Обратная связь — Журнал о путешествиях{% endblock %}
+
+{% block content %}
+<h2>Обратная связь</h2>
+<p>Расскажите, что вы думаете о нашем журнале о путешествиях.</p>
+
+{% if form != None %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" id="submit-btn">Отправить отзыв</button>
+    </form>
+{% else %}
+    <h3>Спасибо за ваш отзыв!</h3>
+    <p>Вы сообщили следующие данные:</p>
+    <ul>
+        <li><strong>Имя:</strong> {{ data.name }}</li>
+        <li><strong>E-mail:</strong> {{ data.email }}</li>
+        <li><strong>Оценка сайта:</strong> {{ data.rating }}</li>
+        <li><strong>Как часто путешествуете:</strong> {{ data.travel_freq }}</li>
+        <li><strong>Интересы:</strong> {{ data.interests }}</li>
+        <li><strong>Любимое место:</strong> {{ data.favorite_place }}</li>
+        <li><strong>Пожелания:</strong> {{ data.message }}</li>
+    </ul>
+    <p><a href="{% url 'pool' %}">Оставить ещё один отзыв</a></p>
+{% endif %}
+
+<script>
+$(document).ready(function() {
+    $('#submit-btn').mouseover(function() {
+        $(this).css('color', '#f1c40f');
+    }).mouseout(function() {
+        $(this).css('color', '');
+    });
+
+    $('input, textarea, select').focus(function() {
+        $(this).css('background-color', '#e8f4fc');
+    }).blur(function() {
+        $(this).css('background-color', '');
+    });
+});
+</script>
+{% endblock %}

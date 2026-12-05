@@ -1,0 +1,58 @@
+{% extends "app/layout.html" %}
+{% load static %}
+
+{% block title %}О сайте — Журнал о путешествиях{% endblock %}
+
+{% block content %}
+<h2>Добро пожаловать!</h2>
+<div id="myCarousel" class="carousel slide" data-ride="carousel" data-interval="3000">
+    <ol class="carousel-indicators">
+        <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+        <li data-target="#myCarousel" data-slide-to="1"></li>
+        <li data-target="#myCarousel" data-slide-to="2"></li>
+    </ol>
+    <div class="carousel-inner" role="listbox">
+        <div class="item active">
+            <img src="{% static 'app/content/banner1.jpg' %}" alt="Слайд 1" class="img-responsive">
+            <div class="carousel-caption">
+                <p>Путешествия по России</p>
+            </div>
+        </div>
+        <div class="item">
+            <img src="{% static 'app/content/banner2.jpg' %}" alt="Слайд 2" class="img-responsive">
+            <div class="carousel-caption">
+                <p>Горы и приключения</p>
+            </div>
+        </div>
+        <div class="item">
+            <img src="{% static 'app/content/banner3.jpg' %}" alt="Слайд 3" class="img-responsive">
+            <div class="carousel-caption">
+                <p>Советы путешественникам</p>
+            </div>
+        </div>
+    </div>
+    <a class="left carousel-control" href="#myCarousel" role="button" data-slide="prev">
+        <span class="glyphicon glyphicon-chevron-left"></span>
+        <span class="sr-only">Назад</span>
+    </a>
+    <a class="right carousel-control" href="#myCarousel" role="button" data-slide="next">
+        <span class="glyphicon glyphicon-chevron-right"></span>
+        <span class="sr-only">Вперёд</span>
+    </a>
+</div>
+<p>Этот журнал посвящён путешествиям и приключениям...</p>
+<figure>
+    <img src="{% static 'app/images/travel1.png' %}" alt="Горный пейзаж" width="400">
+    <figcaption>Вид на горы во время похода</figcaption>
+</figure>
+<p>На странице <a href="{% url 'links' %}">Полезные ссылки</a> вы найдёте ресурсы...</p>
+
+<section>
+    <h2>Последние записи</h2>
+    <ul>
+        <li>Как собрать рюкзак в поход</li>
+        <li>Топ-5 мест для осеннего отдыха</li>
+        <li>Фотографии из Исландии</li>
+    </ul>
+</section>
+{% endblock %}
